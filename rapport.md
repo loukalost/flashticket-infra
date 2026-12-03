@@ -107,7 +107,7 @@ Un pod `curlimages/curl` éphémère envoie un POST sans en-tête vers `create_o
 
 ### B.5 Préparation du dépôt GitOps
 
-Le dépôt `flashticket-gitops` est initialisé à partir du modèle fourni (`gitops-modele/`). L'URL de la Lambda est lue dans la sortie Terraform (`create_order_url`), puis injectée dans la variable `TARGET_URL` du `deployment.yaml` d'`orders-probe` avec `sed`. L'URL est celle de l'environnement reconstruit, donc la source de vérité reste Terraform. Une annotation `SkipDryRunOnMissingResource=true` est ajoutée au `servicemonitor.yaml`. Elle évite l'échec de la synchronisation tant que les CRD de Prometheus ne sont pas installés.
+Le dépôt `flashticket-gitops` est initialisé à partir du modèle fourni ([depot gitops](https://github.com/loukalost/flashticket-gitops)). L'URL de la Lambda est lue dans la sortie Terraform (`create_order_url`), puis injectée dans la variable `TARGET_URL` du `deployment.yaml` d'`orders-probe` avec `sed`. L'URL est celle de l'environnement reconstruit, donc la source de vérité reste Terraform. Une annotation `SkipDryRunOnMissingResource=true` est ajoutée au `servicemonitor.yaml`. Elle évite l'échec de la synchronisation tant que les CRD de Prometheus ne sont pas installés.
 
 ![préparation du dépôt GitOps](screens/10-gitops-preparation.png)
 
