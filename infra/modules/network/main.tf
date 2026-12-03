@@ -63,6 +63,10 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_public" {
   ip_protocol                  = "tcp"
   from_port                    = var.app_port
   to_port                      = var.app_port
+  lifecycle {
+    # LocalStack renvoie « compte/sg-… » au lieu de « sg-… » : fausse dérive permanente
+    ignore_changes = [referenced_security_group_id]
+  }
 }
 
 resource "aws_vpc_security_group_ingress_rule" "data_from_app" {
@@ -71,4 +75,8 @@ resource "aws_vpc_security_group_ingress_rule" "data_from_app" {
   ip_protocol                  = "tcp"
   from_port                    = var.data_port
   to_port                      = var.data_port
+  lifecycle {
+    # LocalStack renvoie « compte/sg-… » au lieu de « sg-… » : fausse dérive permanente
+    ignore_changes = [referenced_security_group_id]
+  }
 }
