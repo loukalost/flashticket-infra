@@ -3,3 +3,8 @@ dist/
 *.zip
 loadtest/summary.json
 .env
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+.build/
