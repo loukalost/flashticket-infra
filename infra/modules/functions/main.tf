@@ -7,6 +7,7 @@ resource "aws_lambda_function" "create_order" {
   filename         = var.create_order_zip
   source_code_hash = filebase64sha256(var.create_order_zip) # redéploie si le code change
   timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_mb # TD4 levier 1 : 128 -> 512 Mo (moins cher ET plus rapide)
 
   environment {
     variables = {
@@ -36,6 +37,7 @@ resource "aws_lambda_function" "process_order" {
   filename         = data.archive_file.process_order.output_path
   source_code_hash = data.archive_file.process_order.output_base64sha256
   timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_mb # TD4 levier 1 : 128 -> 512 Mo (moins cher ET plus rapide)
 
   environment {
     variables = {
