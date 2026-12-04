@@ -138,5 +138,10 @@ Remarque sur LocalStack : il ne simule pas la puissance CPU proportionnelle à l
 **Carbone.** En France (19,6 gCO2eq/kWh), la fabrication des serveurs pèse ~10 fois plus que leur électricité. Éteindre une machine réduit les deux ; optimiser quelques millisecondes ne change presque rien.
 
 ## 7. Retour de fin de module
-- La décision d'architecture que nous prendrions différemment : <!-- vos mots : par exemple, une sonde qui vérifie toute la chaîne (commande écrite en base) et pas seulement le 202 de create-order -->
-- La compétence du module que nous jugeons la moins acquise : <!-- vos mots : par exemple, les coûts et le carbone, qu'on n'avait jamais chiffrés -->
+- La décision d'architecture que nous prendrions différemment :
+
+Notre sonde ne vérifie que la réponse 202 de create-order. Elle ne voit donc pas une panne de la base, puisque la commande est acceptée puis échoue en silence dans process-order. Nous ferions une sonde de bout en bout, qui vérifie que la commande arrive dans orders dans un délai donné. Nous ajouterions aussi dès le départ une alerte sur la file des messages en échec (DLQ).
+
+- La compétence du module que nous jugeons la moins acquise :
+
+La mise en place des outils. Il a fallu installer et faire fonctionner ensemble LocalStack, WSL, Terraform, k6, l'AWS CLI, k3d et Argo CD, et chacun posait problème : authentification GitHub, fausses dérives LocalStack, sauvegarde native non prise en charge, état Terraform désynchronisé. Ça nous a pris beaucoup de temps, au détriment de l'analyse. La prochaine fois, nous écririons dès le début un script de vérification de l'environnement (make check) et une installation reproductible.
