@@ -1,0 +1,53 @@
+== Vérification « apres-url-ok » : 2026-12-04T15:03:33Z
+
+== 1. Configuration appliquée
+fonction create-order : mémoire 512 Mo
+fonction process-order : mémoire 512 Mo
+journaux /aws/lambda/create-order : rétention 7 jours
+journaux /aws/lambda/process-order : rétention 7 jours
+table idempotency : TTL ENABLED	ttl
+table orders : TTL DISABLED	None
+
+== 2. Charge de 1m face aux SLO (p95 < 500 ms, erreurs < 0,1 %)
+
+     ✓ commande acceptée (2xx)
+
+     checks.........................: 100.00% 765 out of 765
+     data_received..................: 335 kB  3.7 kB/s
+     data_sent......................: 234 kB  2.6 kB/s
+     http_req_blocked...............: avg=304.69µs min=7.82µs   med=11.54µs  max=204.03ms p(90)=17.21µs  p(95)=74.73µs 
+     http_req_connecting............: avg=18.32µs  min=0s       med=0s       max=2.83ms   p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=45.09ms  min=28.14ms  med=40.25ms  max=2.4s     p(90)=51.62ms  p(95)=58.53ms 
+       { expected_response:true }...: avg=45.09ms  min=28.14ms  med=40.25ms  max=2.4s     p(90)=51.62ms  p(95)=58.53ms 
+     ✓ { scenario:leviers }.........: avg=45.93ms  min=28.6ms   med=40.37ms  max=2.4s     p(90)=51.37ms  p(95)=58.08ms 
+     http_req_failed................: 0.00%   0 out of 765
+     ✓ { scenario:leviers }.........: 0.00%   0 out of 600
+     http_req_receiving.............: avg=227.06µs min=104.41µs med=212.64µs max=1.17ms   p(90)=309.08µs p(95)=354.01µs
+     http_req_sending...............: avg=109.84µs min=32.94µs  med=99.16µs  max=1.32ms   p(90)=148.1µs  p(95)=179.94µs
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=44.76ms  min=27.77ms  med=39.96ms  max=2.4s     p(90)=51.28ms  p(95)=58.13ms 
+     http_reqs......................: 765     8.50053/s
+     iteration_duration.............: avg=45.91ms  min=28.57ms  med=40.74ms  max=2.4s     p(90)=52.15ms  p(95)=58.97ms 
+     iterations.....................: 765     8.50053/s
+     vus............................: 0       min=0          max=1 
+     vus_max........................: 30      min=30         max=30
+
+
+== 3. Fraîcheur du traitement : file vidée 60 s après la charge ?
+messages encore en file : 194
+
+== 4. make smoke
+bash scripts/smoke.sh
+== API
+  [OK] requête valide : 202
+  [OK] sans Idempotency-Key : 400
+== Idempotence (5 envois, 1 commande)
+  [OK] une seule commande pour 5 envois
+
+Tout est vert.
+
+== Verdict
+[OK] latence et disponibilité dans les SLO
+[KO] la file n'est pas vidée en 60 s
+[OK] make smoke au vert
+Résultat enregistré dans mesures/verif-apres-url-ok.txt
