@@ -29,3 +29,15 @@ variable "idempotency_table_name" { type = string }
 variable "idempotency_table_arn" { type = string }
 variable "stream_name" { type = string }
 variable "stream_arn" { type = string }
+
+# TD4 levier 1 : mémoire des fonctions (optimum coût mesuré sur mesures-fonctions.csv)
+variable "lambda_memory_mb" {
+  type    = number
+  default = 512
+}
+
+# TD4 levier 2 : durée de conservation des journaux (90 j par défaut chez nous -> 7 j)
+variable "log_retention_days" {
+  type    = number
+  default = 7
+}

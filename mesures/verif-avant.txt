@@ -1,0 +1,54 @@
+== Vérification « avant » : 2026-12-04T14:48:41Z
+
+== 1. Configuration appliquée
+fonction create-order : mémoire 128 Mo
+fonction process-order : mémoire 128 Mo
+journaux /aws/lambda/create-order : rétention illimitée
+journaux /aws/lambda/process-order : rétention illimitée
+table idempotency : TTL ENABLED	ttl
+table orders : TTL DISABLED	None
+
+== 2. Charge de 3m face aux SLO (p95 < 500 ms, erreurs < 0,1 %)
+
+     ✗ commande acceptée (2xx)
+      ↳  0% — ✓ 0 / ✗ 1964
+
+     checks.....................: 0.00%   0 out of 1964
+     data_received..............: 391 kB  1.9 kB/s
+     data_sent..................: 600 kB  2.9 kB/s
+     http_req_blocked...........: avg=70.95µs  min=7.87µs  med=11.89µs  max=96.4ms   p(90)=16.17µs  p(95)=18.84µs 
+     http_req_connecting........: avg=6.31µs   min=0s      med=0s       max=659.34µs p(90)=0s       p(95)=0s      
+     http_req_duration..........: avg=4.91ms   min=3.37ms  med=4.75ms   max=23.67ms  p(90)=5.68ms   p(95)=6.15ms  
+     ✓ { scenario:leviers }.....: avg=4.91ms   min=3.37ms  med=4.75ms   max=23.67ms  p(90)=5.68ms   p(95)=6.15ms  
+     http_req_failed............: 100.00% 1964 out of 1964
+     ✗ { scenario:leviers }.....: 100.00% 1800 out of 1800
+     http_req_receiving.........: avg=196.21µs min=81.48µs med=180.49µs max=1.33ms   p(90)=276.88µs p(95)=312.18µs
+     http_req_sending...........: avg=106.02µs min=36.87µs med=99.8µs   max=895.95µs p(90)=134.61µs p(95)=157.54µs
+     http_req_tls_handshaking...: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...........: avg=4.61ms   min=3.16ms  med=4.45ms   max=23.39ms  p(90)=5.32ms   p(95)=5.82ms  
+     http_reqs..................: 1964    9.353119/s
+     iteration_duration.........: avg=5.48ms   min=3.72ms  med=5.25ms   max=101.88ms p(90)=6.34ms   p(95)=6.89ms  
+     iterations.................: 1964    9.353119/s
+     vus........................: 0       min=0            max=1 
+     vus_max....................: 30      min=30           max=30
+
+time="2026-12-04T15:52:17+01:00" level=error msg="thresholds on metrics 'http_req_failed{scenario:leviers}' have been crossed"
+
+== 3. Fraîcheur du traitement : file vidée 60 s après la charge ?
+messages encore en file : 0
+
+== 4. make smoke
+bash scripts/smoke.sh
+== API
+  [OK] requête valide : 202
+  [OK] sans Idempotency-Key : 400
+== Idempotence (5 envois, 1 commande)
+  [OK] une seule commande pour 5 envois
+
+Tout est vert.
+
+== Verdict
+[KO] un seuil k6 est franchi (code 99)
+[OK] file vidée en moins de 60 s
+[OK] make smoke au vert
+Résultat enregistré dans mesures/verif-avant.txt
