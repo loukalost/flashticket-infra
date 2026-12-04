@@ -1,23 +1,23 @@
 architecture,composant,service,unite_de_facturation,quantite_mois_type,hypotheses,prix_unitaire,devise,source_prix,date_releve
-flashticket,create-order,Fonction (FaaS),invocations,50000,"1 invocation par commande ; 1 événement/mois, 10 min de pic à 5 000 commandes/min",,,,
-flashticket,create-order,Fonction (FaaS),Go-secondes (mémoire x durée facturée),,mémoire et durée à tirer de mesures-fonctions.csv (512 Mo de départ),,,,
-flashticket,process-order,Fonction (FaaS),invocations,5000,lots de 10 messages,,,,
-flashticket,process-order,Fonction (FaaS),Go-secondes (mémoire x durée facturée),,mémoire et durée à tirer de mesures-fonctions.csv (512 Mo de départ),,,,
-flashticket,file de commandes,File de messages,millions de requêtes,0.15,"3 requêtes par message (envoi, réception en lot, suppression), 50 000 messages",,,,
-flashticket,table orders,Base clé-valeur,unités d'écriture,150000,"3 écritures par commande (commande, réservation de clé, marquage DONE)",,,,
-flashticket,table orders,Base clé-valeur,unités de lecture,50000,1 lecture par commande,,,,
-flashticket,stockage tables,Base clé-valeur,Go-mois,1,commandes et clés d'idempotence (TTL 24 h),,,,
-flashticket,flux de ventes,Flux d'événements,heures de partition,720,"1 partition, toute l'année : poser la question de l'échelle à zéro",,,,
-flashticket,flux de ventes,Flux d'événements,unités de charge utile,50000,1 événement OrderConfirmed par commande,,,,
-flashticket,ticketpdf,Machine virtuelle,heures d'instance,720,1 instance 2 vCPU / 4 Go allumée en permanence ; levier : spot ou arrêt hors événement,,,,
-flashticket,journaux,Journalisation,Go ingérés,5,5 Go/mois,,,,
-flashticket,journaux,Journalisation,Go-mois stockés,15,rétention 90 jours ; levier : réduire la rétention,,,,
-flashticket,environnement de dev,Machines virtuelles,heures d'instance,720,1 instance allumée 24 h/24 ; levier : planification (heures ouvrées),,,,
-flashticket,sortie réseau,Transfert de données,Go sortants,10,billets PDF téléchargés,,,,
-toujours-allumee,serveurs d'application,Machines virtuelles,heures d'instance,2160,"3 instances dimensionnées pour le pic (4 vCPU / 8 Go), allumées 24 h/24",,,,
-toujours-allumee,répartiteur de charge,Réseau,heures,720,1 répartiteur,,,,
-toujours-allumee,base relationnelle,Base managée,heures d'instance,1440,"2 instances (principale + réplique), dimensionnées pour le pic",,,,
-toujours-allumee,stockage base,Base managée,Go-mois,100,,,,,
-toujours-allumee,ticketpdf,Machine virtuelle,heures d'instance,720,identique à FlashTicket,,,,
-toujours-allumee,journaux,Journalisation,Go ingérés,5,,,,,
-toujours-allumee,sortie réseau,Transfert de données,Go sortants,10,,,,,
+flashticket,create-order,Fonction (FaaS),invocations,50000,"1 invocation par commande ; 1 événement/mois, 10 min de pic à 5 000 commandes/min",2e-07,USD,"https://aws.amazon.com/lambda/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,create-order,Fonction (FaaS),Go-secondes (mémoire x durée facturée),3175.0,mémoire et durée à tirer de mesures-fonctions.csv (512 Mo de départ) ; actuel 128 Mo (memory_size absent du Terraform) : 0.0635 Go-s/invocation,1.66667e-05,USD,"https://aws.amazon.com/lambda/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,process-order,Fonction (FaaS),invocations,5000,lots de 10 messages,2e-07,USD,"https://aws.amazon.com/lambda/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,process-order,Fonction (FaaS),Go-secondes (mémoire x durée facturée),711.5,mémoire et durée à tirer de mesures-fonctions.csv (512 Mo de départ) ; actuel 128 Mo (memory_size absent du Terraform) : 0.1423 Go-s/invocation,1.66667e-05,USD,"https://aws.amazon.com/lambda/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,file de commandes,File de messages,millions de requêtes,0.15,"3 requêtes par message (envoi, réception en lot, suppression), 50 000 messages",0.4,USD,"https://aws.amazon.com/sqs/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,table orders,Base clé-valeur,unités d'écriture,150000,"3 écritures par commande (commande, réservation de clé, marquage DONE)",6.25e-07,USD,"https://aws.amazon.com/dynamodb/pricing/on-demand/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,table orders,Base clé-valeur,unités de lecture,50000,1 lecture par commande,1.25e-07,USD,"https://aws.amazon.com/dynamodb/pricing/on-demand/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,stockage tables,Base clé-valeur,Go-mois,1,commandes et clés d'idempotence (TTL 24 h),0.25,USD,"https://aws.amazon.com/dynamodb/pricing/on-demand/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,flux de ventes,Flux d'événements,heures de partition,720,"1 partition, toute l'année : poser la question de l'échelle à zéro",0.015,USD,"https://aws.amazon.com/kinesis/data-streams/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,flux de ventes,Flux d'événements,unités de charge utile,50000,1 événement OrderConfirmed par commande,1.4e-08,USD,"https://aws.amazon.com/kinesis/data-streams/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,ticketpdf,Machine virtuelle,heures d'instance,720,1 instance 2 vCPU / 4 Go allumée en permanence ; levier : spot ou arrêt hors événement,0.0416,USD,"https://aws.amazon.com/ec2/pricing/on-demand/ (t3.medium) ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,journaux,Journalisation,Go ingérés,5,5 Go/mois,0.5,USD,"https://aws.amazon.com/cloudwatch/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,journaux,Journalisation,Go-mois stockés,15,rétention 90 jours ; levier : réduire la rétention,0.03,USD,"https://aws.amazon.com/cloudwatch/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,environnement de dev,Machines virtuelles,heures d'instance,720,1 instance allumée 24 h/24 ; levier : planification (heures ouvrées),0.0416,USD,"https://aws.amazon.com/ec2/pricing/on-demand/ (t3.medium) ; région affichée US East, Paris à confirmer",2026-12-04
+flashticket,sortie réseau,Transfert de données,Go sortants,10,billets PDF téléchargés,0.09,USD,"https://aws.amazon.com/ec2/pricing/on-demand/ (data transfer out) ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,serveurs d'application,Machines virtuelles,heures d'instance,2160,"3 instances dimensionnées pour le pic (4 vCPU / 8 Go), allumées 24 h/24",0.17,USD,"https://aws.amazon.com/ec2/pricing/on-demand/ (c5.xlarge 4 vCPU/8 Go) ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,répartiteur de charge,Réseau,heures,720,1 répartiteur,0.0225,USD,"https://aws.amazon.com/elasticloadbalancing/pricing/ (ALB, hors LCU) ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,base relationnelle,Base managée,heures d'instance,1440,"2 instances (principale + réplique), dimensionnées pour le pic",0.168,USD,"https://aws.amazon.com/rds/postgresql/pricing/ (db.m7g.large, À VÉRIFIER) ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,stockage base,Base managée,Go-mois,100,,0.115,USD,"https://aws.amazon.com/rds/postgresql/pricing/ (gp3, À VÉRIFIER) ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,ticketpdf,Machine virtuelle,heures d'instance,720,identique à FlashTicket,0.0416,USD,"https://aws.amazon.com/ec2/pricing/on-demand/ (t3.medium) ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,journaux,Journalisation,Go ingérés,5,,0.5,USD,"https://aws.amazon.com/cloudwatch/pricing/ ; région affichée US East, Paris à confirmer",2026-12-04
+toujours-allumee,sortie réseau,Transfert de données,Go sortants,10,,0.09,USD,"https://aws.amazon.com/ec2/pricing/on-demand/ (data transfer out) ; région affichée US East, Paris à confirmer",2026-12-04

@@ -8,3 +8,4 @@ loadtest/summary.json
 .terraform/
 *.tfplan
 .build/
+backups/
