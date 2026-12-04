@@ -1,0 +1,20 @@
+# /etc/apparmor.d/opt.ticketpdf.bin.ticketpdf
+# Point de départ. Passer en complain, lancer le service, puis affiner avec aa-logprof.
+# Ajouts typiques pour un binaire Go : lectures dans /sys et /proc (voir ci-dessous).
+#include <tunables/global>
+
+/opt/ticketpdf/bin/ticketpdf {
+  #include <abstractions/base>
+
+  network inet stream,
+  network inet6 stream,
+
+  /opt/ticketpdf/bin/ticketpdf mr,
+  /var/lib/ticketpdf/ r,
+  /var/lib/ticketpdf/** rw,
+  /etc/ticketpdf/tls/* r,
+
+  # Ajouts souvent proposés par aa-logprof (à n'accepter qu'après lecture) :
+  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size r,
+  /proc/sys/net/core/somaxconn r,
+}

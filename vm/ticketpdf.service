@@ -1,50 +1,52 @@
+# /etc/systemd/system/ticketpdf.service
+# À valider dans la VM : systemd-analyze security ticketpdf.service (cible <= 4).
+# Le score exact dépend de la version de systemd : ajuster si besoin.
 [Unit]
-Description=FlashTicket ticketpdf
+Description=FlashTicket - génération de billets PDF
 After=network-online.target
 Wants=network-online.target
 
 [Service]
+Type=simple
 User=ticketpdf
 Group=ticketpdf
 ExecStart=/opt/ticketpdf/bin/ticketpdf
+Environment=TICKETPDF_LISTEN=:8443
 Restart=always
 RestartSec=2
-UMask=0077
 
-# Lot 1 : fichiers
+# Système de fichiers
 ProtectSystem=strict
 ReadWritePaths=/var/lib/ticketpdf
 ProtectHome=yes
 PrivateTmp=yes
 PrivateDevices=yes
+UMask=0027
 
-# Lot 2 : noyau
+# Noyau et processus
+NoNewPrivileges=yes
 ProtectKernelTunables=yes
 ProtectKernelModules=yes
 ProtectKernelLogs=yes
 ProtectControlGroups=yes
-ProtectProc=invisible
-ProcSubset=pid
-
-# Lot 3 : privilèges (8443 > 1024 : aucune capability nécessaire)
-NoNewPrivileges=yes
-CapabilityBoundingSet=
-AmbientCapabilities=
-RestrictSUIDSGID=yes
-
-# Lot 4 : appels système et réseau
-SystemCallFilter=@system-service
-SystemCallArchitectures=native
-RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
-RestrictNamespaces=yes
-MemoryDenyWriteExecute=yes
-
-# Lot 5 : bonus
-LockPersonality=yes
-RestrictRealtime=yes
 ProtectClock=yes
 ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
 RemoveIPC=yes
+
+# Privilèges et appels système (le port 8443 n'exige aucune capacité)
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
 
 [Install]
 WantedBy=multi-user.target

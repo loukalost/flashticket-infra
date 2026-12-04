@@ -1,7 +1,10 @@
+node_modules/
+dist/
+*.zip
+loadtest/summary.json
+.env
 *.tfstate
 *.tfstate.*
 .terraform/
-*.key
-*.pem
-tls.key
-.env
+*.tfplan
+.build/
